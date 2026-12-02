@@ -1,6 +1,6 @@
 cask "hyprlayer-desktop" do
-  version "0.9.1"
-  sha256 "16f640e1d30212681a4d7c857793a523b0a1fc86239712cedcfb405b2cfc60d1"
+  version "0.9.2"
+  sha256 "0fa5f10886e88e79ae90758f7578f579222429cae7ca7b6e89773581059df4f1"
 
   url "https://github.com/BrightBlock/hyprlayer-app/releases/download/v#{version}/Hyprlayer_#{version}_aarch64.dmg"
   name "Hyprlayer"
