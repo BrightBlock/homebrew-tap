@@ -8,20 +8,20 @@
 class HyprlayerServer < Formula
   desc "Hyprlayer runtime as a headless server, reached over a local socket or SSH"
   homepage "https://brightblock.ai/hyprlayer"
-  version "0.9.0"
+  version "0.9.1"
   license :cannot_represent
 
   on_macos do
     on_arm do
       url "https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v#{version}/hyprlayer-server-aarch64-apple-darwin"
-      sha256 "33fdd58bc2c21f113c94dc2743ec164c1f0242b944dddf12869b562aea98b8e3"
+      sha256 "78cd5f856c5e24713c1d9d158ab3d02ad50a41a7565e25450a684887450d68ff"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v#{version}/hyprlayer-server-x86_64-unknown-linux-gnu"
-      sha256 "5451de6c1a5d613ddd934b46a942325883727ab65a40089c49a9eb9ad51ac3c6"
+      sha256 "a754de154dfe0add457804ddc128df2d0c6e4dc588697154a56aaee1e846bd4f"
     end
   end
 
