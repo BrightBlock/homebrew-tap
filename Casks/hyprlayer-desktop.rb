@@ -1,13 +1,13 @@
 cask "hyprlayer-desktop" do
-  version "0.9.4"
-  sha256 "d2fd17ebc54e74523263e15341977cccdb70842949d6499153bc17701b7d6691"
+  version "0.10.0"
+  sha256 "0e958839677c367affffa57c51897e974ecd3f239dca88d73aa83f63c5fa7c88"
 
-  url "https://github.com/BrightBlock/hyprlayer-app/releases/download/v#{version}/Hyprlayer_#{version}_aarch64.dmg"
+  url "https://github.com/BrightBlock/hyprlayer-app/releases/download/v#{version}/hyprlayer-desktop_#{version}_aarch64.dmg"
   name "Hyprlayer"
   desc "Native desktop app for spec-driven development"
-  homepage "https://brightblock.ai/hyprlayer/"
+  homepage "https://www.hyprlayer.dev"
 
-  # The app ships its own signed in-app updater (Tauri), so Homebrew shouldn't
+  # The app updates itself with a signed in-app updater, so Homebrew shouldn't
   # treat a self-updated copy as outdated.
   auto_updates true
 
