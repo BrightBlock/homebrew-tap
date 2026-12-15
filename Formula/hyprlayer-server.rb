@@ -1,27 +1,27 @@
 # Formula, not a cask: this is a CLI-shaped binary, not an .app bundle.
 # Lives in BrightBlock/homebrew-tap. The version, both sha256 values and the
-# launchd plist body are substituted by scripts/release-local.sh, which takes
+# launchd plist body are substituted by `cargo xtask release`, which takes
 # the plist from packaging/launchd/ so the two can never drift. Placeholders
 # are spelled only where they are substituted, never in prose -- a mention in
 # a comment would be rewritten too.
 # ASCII only: Tailwind v4's oxide Ruby pre-processor aborts on a non-ASCII .rb.
 class HyprlayerServer < Formula
   desc "Hyprlayer runtime as a headless server, reached over a local socket or SSH"
-  homepage "https://brightblock.ai/hyprlayer"
-  version "0.9.6"
+  homepage "https://www.hyprlayer.dev"
+  version "0.10.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
       url "https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v#{version}/hyprlayer-server-aarch64-apple-darwin"
-      sha256 "0449aaf802fa096b06ac86dea61821b4e1a29721e2662834008ab9345a175ab8"
+      sha256 "4f09e5dd21b68681a5c3bb364507e363e01b2bae5ec80c472dd59ac764a9076e"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v#{version}/hyprlayer-server-x86_64-unknown-linux-gnu"
-      sha256 "db5f12f06aec0d83762e074616bf5059ead046ee2e79289870aff70a6d02b880"
+      sha256 "e3f876d2ed7d555b6782ee8e679ab048a5ef3ca5822685bdd02ae83b40d2359a"
     end
   end
 
@@ -47,16 +47,25 @@ class HyprlayerServer < Formula
         <string>serve</string>
       </array>
 
-      <!-- Restart on a crash, but let `hyprlayer-server stop` stay stopped --
-           the launchd equivalent of Restart=on-failure. -->
+      <!-- Loading the agent is the choice to run it, so it starts at load and at each login.
+           Only a crash restarts it: `hyprlayer-server stop`, an update's stop and a start that
+           finds the profile's server already running all stay stopped. (Keeping a job alive on its
+           exit status would imply RunAtLoad and restart every failed start.) -->
+      <key>RunAtLoad</key>
+      <true/>
+
       <key>KeepAlive</key>
       <dict>
-        <key>SuccessfulExit</key>
-        <false/>
+        <key>Crashed</key>
+        <true/>
       </dict>
 
-      <key>RunAtLoad</key>
-      <false/>
+      <!-- Aqua for a desktop login, Background for a host reached only over ssh. -->
+      <key>LimitLoadToSessionType</key>
+      <array>
+        <string>Aqua</string>
+        <string>Background</string>
+      </array>
 
       <key>StandardOutPath</key>
       <string>/tmp/hyprlayer-server.out.log</string>
